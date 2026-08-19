@@ -1,0 +1,382 @@
+/* ==========================================================================
+   FINORA - DESIGN SYSTEM & BASE STYLES
+   Modern, Premium Mobile Personal Finance Application
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Color Palette - Dark (Default) */
+  --bg-primary: #090D16;
+  --bg-secondary: #0F172A;
+  --bg-card: #141E33;
+  --bg-card-hover: #1A2642;
+  --bg-surface: #1E293B;
+  --bg-surface-elevated: #24344D;
+  --bg-glass: rgba(20, 30, 51, 0.75);
+  --bg-glass-nav: rgba(15, 23, 42, 0.85);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --text-inverse: #090D16;
+
+  /* Accent Colors */
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-glow: rgba(99, 102, 241, 0.35);
+  --primary-subtle: rgba(99, 102, 241, 0.12);
+
+  --income: #10B981;
+  --income-light: #34D399;
+  --income-subtle: rgba(16, 185, 129, 0.15);
+  --income-glow: rgba(16, 185, 129, 0.25);
+
+  --expense: #F43F5E;
+  --expense-light: #FB7185;
+  --expense-subtle: rgba(244, 63, 94, 0.15);
+  --expense-glow: rgba(244, 63, 94, 0.25);
+
+  --warning: #F59E0B;
+  --warning-subtle: rgba(245, 158, 11, 0.15);
+  
+  --info: #0EA5E9;
+  --info-subtle: rgba(14, 165, 233, 0.15);
+
+  --purple: #8B5CF6;
+  --purple-subtle: rgba(139, 92, 246, 0.15);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-active: rgba(99, 102, 241, 0.5);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-glow-primary: 0 0 24px var(--primary-glow);
+  --shadow-glow-income: 0 0 20px var(--income-glow);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Typography */
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', var(--font-main);
+
+  /* Transitions */
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Theme Variables */
+[data-theme="light"] {
+  --bg-primary: #F1F5F9;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-surface: #F8FAFC;
+  --bg-surface-elevated: #F1F5F9;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-glass-nav: rgba(255, 255, 255, 0.9);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+  --text-inverse: #FFFFFF;
+
+  --primary: #4F46E5;
+  --primary-light: #6366F1;
+  --primary-glow: rgba(79, 70, 229, 0.2);
+  --primary-subtle: rgba(79, 70, 229, 0.08);
+
+  --income: #059669;
+  --income-light: #10B981;
+  --income-subtle: rgba(16, 185, 129, 0.12);
+  --income-glow: rgba(16, 185, 129, 0.15);
+
+  --expense: #E11D48;
+  --expense-light: #F43F5E;
+  --expense-subtle: rgba(225, 29, 72, 0.1);
+  --expense-glow: rgba(225, 29, 72, 0.15);
+
+  --warning: #D97706;
+  --warning-subtle: rgba(217, 119, 6, 0.12);
+  
+  --info: #0284C7;
+  --info-subtle: rgba(2, 132, 199, 0.12);
+
+  --purple: #7C3AED;
+  --purple-subtle: rgba(124, 58, 237, 0.1);
+
+  --border-subtle: rgba(15, 23, 42, 0.06);
+  --border-medium: rgba(15, 23, 42, 0.12);
+  --border-active: rgba(79, 70, 229, 0.4);
+
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.12);
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Tabular Figures for Financial Numbers */
+.tabular-nums, .amount-val, .stat-value, .currency-display {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   APP SHELL & RESPONSIVE CONTAINER
+   Allows toggling between a sleek mobile simulator frame and fluid responsive layout
+   ========================================================================== */
+
+#app-root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+/* Phone Frame Shell on Desktop */
+.device-shell {
+  width: 100%;
+  max-width: 440px;
+  height: 100vh;
+  max-height: 940px;
+  background-color: var(--bg-secondary);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  transition: max-width var(--transition-normal), max-height var(--transition-normal), border-radius var(--transition-normal);
+}
+
+/* When viewed on actual mobile or small screens */
+@media (max-width: 480px) {
+  .device-shell {
+    max-width: 100%;
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0 !important;
+    border: none !important;
+  }
+}
+
+/* Desktop Fullscreen Mode toggle */
+body.expanded-mode .device-shell {
+  max-width: 960px;
+  max-height: 96vh;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-medium);
+}
+
+@media (min-width: 481px) {
+  body:not(.expanded-mode) .device-shell {
+    border-radius: 44px;
+    border: 9px solid #1E293B;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme="light"] body:not(.expanded-mode) .device-shell {
+    border: 9px solid #CBD5E1;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.25), 0 0 0 1px rgba(15, 23, 42, 0.1);
+  }
+}
+
+/* Top Desktop Control Bar (Frame switcher, sound toggle, theme toggle) */
+.desktop-bar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  box-shadow: var(--shadow-md);
+  z-index: 999;
+}
+
+@media (max-width: 640px) {
+  .desktop-bar {
+    display: none;
+  }
+}
+
+.desktop-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.desktop-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.desktop-btn.active {
+  background: var(--primary-subtle);
+  color: var(--primary-light);
+}
+
+/* Mobile Status Bar Simulation */
+.mobile-status-bar {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  user-select: none;
+  z-index: 40;
+}
+
+.mobile-status-bar .notch {
+  width: 110px;
+  height: 20px;
+  background: #000000;
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+/* Main Scrollable Viewport */
+.app-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 18px 100px 18px;
+  position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-medium) transparent;
+}
+
+.app-viewport::-webkit-scrollbar {
+  width: 4px;
+}
+.app-viewport::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+/* Screen Transitions */
+.screen-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.screen-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeInScreen 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInScreen {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Privacy Masking Mode */
+body.privacy-active .privacy-mask {
+  filter: blur(8px);
+  user-select: none;
+  transition: filter 0.2s ease;
+}
+
+/* Typography Utility */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.85rem; }
+.text-base { font-size: 0.95rem; }
+.text-lg { font-size: 1.1rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.85rem; }
+.text-4xl { font-size: 2.25rem; }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-income { color: var(--income); }
+.text-expense { color: var(--expense); }
+.text-primary-color { color: var(--primary-light); }
+.text-warning { color: var(--warning); }

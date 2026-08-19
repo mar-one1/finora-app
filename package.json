@@ -1,0 +1,13 @@
+{
+  "name": "finora-app",
+  "version": "1.0.0",
+  "description": "Finora - Modern & Premium Mobile Personal Finance Application",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["finance", "fintech", "budget", "expenses", "savings", "tracker"],
+  "author": "Finora",
+  "license": "MIT"
+}

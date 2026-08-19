@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090D16">
+  <meta name="description" content="Finora - Modern, Premium Mobile Personal Finance & Wealth Management Application">
+  <title>Finora — Personal Finance & Wealth Tracker</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Desktop Presentation Controls (Visible on larger screens) -->
+  <div class="desktop-bar">
+    <button class="desktop-btn" id="btn-toggle-frame" title="Toggle Phone Frame or Expanded View">
+      <i data-lucide="smartphone"></i>
+      <span>Toggle View</span>
+    </button>
+    <button class="desktop-btn" id="btn-toggle-theme" title="Toggle Dark / Light Theme">
+      <i data-lucide="sun-moon"></i>
+      <span>Theme</span>
+    </button>
+    <button class="desktop-btn active" id="btn-toggle-sound" title="Toggle Audio Feedback">
+      <i data-lucide="volume-2"></i>
+      <span>Sound</span>
+    </button>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-root">
+    <div class="device-shell">
+      
+      <!-- Mobile Simulated Status Bar -->
+      <div class="mobile-status-bar">
+        <span>9:41</span>
+        <div class="notch"></div>
+        <div class="status-icons">
+          <i data-lucide="signal" style="width: 14px; height: 14px;"></i>
+          <i data-lucide="wifi" style="width: 14px; height: 14px;"></i>
+          <i data-lucide="battery" style="width: 16px; height: 16px;"></i>
+        </div>
+      </div>
+
+      <!-- Scrollable Main Viewport -->
+      <main class="app-viewport">
+
+        <!-- ================================================================
+             SCREEN 0: AUTHENTICATION (LOGIN & CREATE ACCOUNT)
+             ================================================================ -->
+        <section id="screen-auth" class="screen-section">
+          <div class="auth-container">
+            
+            <!-- Brand Logo & Header -->
+            <div class="auth-brand">
+              <div class="auth-brand-logo">
+                <i data-lucide="wallet-cards"></i>
+              </div>
+              <h1 class="auth-brand-title">Finora</h1>
+              <p class="auth-brand-subtitle">Smart Wealth & Personal Finance Engine</p>
+            </div>
+
+            <!-- Auth Form Card -->
+            <div class="auth-card">
+              
+              <!-- Tab Switcher -->
+              <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="auth-tab-login">Sign In</button>
+                <button class="auth-tab-btn" id="auth-tab-register">Create Account</button>
+              </div>
+
+              <!-- 1. Sign In Form -->
+              <form id="auth-login-form">
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="login-email" class="form-input" placeholder="name@domain.com" required value="alex.rivera@finora.io">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="login-password" class="form-input" placeholder="••••••••" required value="password123">
+                    <button type="button" class="password-toggle-btn" data-target="login-password">
+                      <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 0.82rem;">
+                  <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+                    <input type="checkbox" id="login-remember" checked>
+                    <span>Remember me</span>
+                  </label>
+                  <span class="auth-switch-link" id="btn-forgot-password" style="font-size: 0.8rem;">Forgot?</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit-login">
+                  <i data-lucide="log-in"></i> Sign In to Finora
+                </button>
+              </form>
+
+              <!-- 2. Create Account Form -->
+              <form id="auth-register-form" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" id="register-name" class="form-input" placeholder="e.g. Alex Rivera" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" id="register-email" class="form-input" placeholder="name@domain.com" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Region / Country</label>
+                    <select id="register-region" class="form-select"></select>
+                  </div>
+
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label">Currency</label>
+                    <select id="register-currency" class="form-select"></select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <div class="password-input-wrapper">
+                    <input type="password" id="register-password" class="form-input" placeholder="At least 6 characters" minlength="6" required>
+                    <button type="button" class="password-toggle-btn" data-target="register-password">
+                      <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="btn-submit-register" style="margin-top: 10px;">
+                  <i data-lucide="user-plus"></i> Create My Account
+                </button>
+              </form>
+
+              <!-- Demo Quick Access Button -->
+              <div class="demo-login-box">
+                <button type="button" class="btn btn-secondary btn-sm btn-block" id="btn-quick-demo-login">
+                  <i data-lucide="zap" style="color: var(--warning);"></i> 1-Tap Demo Access (Alex Rivera)
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SCREEN 1: HOME DASHBOARD
+             ================================================================ -->
+        <section id="screen-home" class="screen-section active">
+          
+          <!-- Home Header -->
+          <div class="home-header">
+            <div class="user-greeting">
+              <div class="user-avatar-sm">AR</div>
+              <div class="greeting-text">
+                <span class="greet-sub">Welcome back,</span>
+                <h3 class="greet-name" id="home-user-name">Alex Rivera</h3>
+              </div>
+            </div>
+            <div class="header-action-icons">
+              <button class="icon-circle-btn" id="btn-toggle-privacy" title="Privacy Mode (Mask Balances)">
+                <i data-lucide="eye"></i>
+              </button>
+              <button class="icon-circle-btn" id="btn-home-notifications" title="Notifications">
+                <i data-lucide="bell"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Total Balance Hero Card -->
+          <div class="balance-hero-card">
+            <div class="balance-header">
+              <span class="balance-label">
+                <i data-lucide="wallet" style="width: 16px; height: 16px;"></i>
+                Total Net Worth
+              </span>
+              <span class="badge badge-income" style="background: rgba(16, 185, 129, 0.25); color: #34D399; font-size: 0.72rem;">
+                <i data-lucide="trending-up" style="width: 12px; height: 12px;"></i> +18.4%
+              </span>
+            </div>
+
+            <div class="balance-amount privacy-mask" id="home-total-balance">
+              $12,480.00
+            </div>
+
+            <div class="balance-stats-row">
+              <div class="balance-stat-col">
+                <div class="balance-stat-icon income">
+                  <i data-lucide="arrow-down-left"></i>
+                </div>
+                <div class="balance-stat-info">
+                  <div class="stat-lbl">August Income</div>
+                  <div class="stat-val privacy-mask" id="home-month-income">+$6,815.50</div>
+                </div>
+              </div>
+              <div class="balance-stat-col">
+                <div class="balance-stat-icon expense">
+                  <i data-lucide="arrow-up-right"></i>
+                </div>
+                <div class="balance-stat-info">
+                  <div class="stat-lbl">August Spent</div>
+                  <div class="stat-val privacy-mask" id="home-month-expense">-$2,486.43</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="quick-actions-bar">
+            <button class="quick-action-btn" id="quick-btn-expense">
+              <div class="quick-action-icon expense">
+                <i data-lucide="minus"></i>
+              </div>
+              <span class="quick-action-label">Expense</span>
+            </button>
+            <button class="quick-action-btn" id="quick-btn-income">
+              <div class="quick-action-icon income">
+                <i data-lucide="plus"></i>
+              </div>
+              <span class="quick-action-label">Income</span>
+            </button>
+            <button class="quick-action-btn" id="quick-btn-transfer">
+              <div class="quick-action-icon transfer">
+                <i data-lucide="arrow-left-right"></i>
+              </div>
+              <span class="quick-action-label">Transfer</span>
+            </button>
+            <button class="quick-action-btn" id="quick-btn-accounts">
+              <div class="quick-action-icon" style="background: var(--purple-subtle); color: var(--purple);">
+                <i data-lucide="landmark"></i>
+              </div>
+              <span class="quick-action-label">Accounts</span>
+            </button>
+          </div>
+
+          <!-- Accounts Overview Section -->
+          <div class="section-header-row" style="margin-top: 10px; margin-bottom: 10px;">
+            <h3 class="section-title">My Accounts</h3>
+            <button class="section-link" id="btn-home-manage-accounts">Manage All</button>
+          </div>
+          <div class="accounts-carousel" id="home-accounts-carousel"></div>
+
+          <!-- Monthly Budget Status Widget -->
+          <div class="home-budget-widget">
+            <div class="budget-widget-top">
+              <div>
+                <div class="text-xs text-muted font-semibold" style="text-transform: uppercase; margin-bottom: 2px;">Monthly Budget</div>
+                <div class="budget-widget-spent privacy-mask" id="home-budget-spent">$2,486.43 <span class="budget-widget-total" id="home-budget-total">/ $3,470.00</span></div>
+              </div>
+              <div id="home-budget-pace-text">
+                <span class="badge badge-income">On Track</span>
+              </div>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill safe" id="home-budget-progress-fill" style="width: 71%;"></div>
+            </div>
+            <div class="budget-widget-foot">
+              <span id="home-budget-daily-text">Safe daily spend: $34.50/day</span>
+              <span class="section-link" onclick="window.finora.switchScreen('budgets')">Details &rarr;</span>
+            </div>
+          </div>
+
+          <!-- Financial Health Banner -->
+          <div class="health-score-card">
+            <div class="health-score-info">
+              <h4>Financial Health: Excellent</h4>
+              <p>Top 8% savings discipline this month</p>
+            </div>
+            <div class="health-score-badge">92</div>
+          </div>
+
+          <!-- Savings Goals Quick Glance -->
+          <div class="section-header-row">
+            <h3 class="section-title">Savings Goals</h3>
+            <button class="section-link" onclick="window.finora.switchScreen('goals')">View All</button>
+          </div>
+          <div id="home-goals-preview"></div>
+
+          <!-- Recent Transactions -->
+          <div class="section-header-row">
+            <h3 class="section-title">Recent Transactions</h3>
+            <button class="section-link" onclick="window.finora.switchScreen('transactions')">See All</button>
+          </div>
+          <div class="transaction-list" id="home-recent-tx-list"></div>
+
+        </section>
+
+        <!-- ================================================================
+             SCREEN 2: TRANSACTIONS HUB
+             ================================================================ -->
+        <section id="screen-transactions" class="screen-section">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 class="text-2xl font-bold">Transactions</h2>
+            <button class="btn btn-secondary btn-sm" id="btn-export-csv" title="Export as CSV">
+              <i data-lucide="download"></i> CSV
+            </button>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="tx-search-container">
+            <i data-lucide="search" class="tx-search-icon"></i>
+            <input type="text" id="tx-search-input" class="tx-search-input" placeholder="Search merchant, notes, or category...">
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="tx-filter-bar">
+            <button class="filter-chip tx-type-filter active" data-type="all">All Transactions</button>
+            <button class="filter-chip tx-type-filter" data-type="expense">Expenses</button>
+            <button class="filter-chip tx-type-filter" data-type="income">Income</button>
+          </div>
+
+          <!-- Transaction Summary Row -->
+          <div class="tx-summary-header">
+            <span class="text-sm font-semibold text-secondary" id="tx-filter-count">12 transactions</span>
+            <span class="text-sm font-bold text-primary-color privacy-mask" id="tx-filter-total">+$4,329.07</span>
+          </div>
+
+          <!-- Transaction List Container -->
+          <div id="tx-full-list"></div>
+
+        </section>
+
+        <!-- ================================================================
+             SCREEN 3: BUDGETS & CATEGORIES
+             ================================================================ -->
+        <section id="screen-budgets" class="screen-section">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+            <h2 class="text-2xl font-bold">Budgets</h2>
+            <div style="display: flex; gap: 6px;">
+              <button class="btn btn-secondary btn-sm" id="btn-reset-budgets-zero" title="Reset all category limits to 0">
+                <i data-lucide="rotate-ccw"></i> Reset to $0
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="window.finora.openBudgetModal()">
+                <i data-lucide="plus"></i> New Budget
+              </button>
+            </div>
+          </div>
+
+          <!-- Overview Card -->
+          <div class="budget-overview-card">
+            <div class="text-xs text-muted font-semibold" style="text-transform: uppercase; margin-bottom: 6px;">Total Monthly Budget</div>
+            <div class="budget-circle-stat">
+              <div class="budget-stat-details">
+                <h3 class="privacy-mask" id="budgets-overview-spent">$2,486.43</h3>
+                <span class="text-xs text-muted">Limit: <strong id="budgets-overview-limit">$3,470.00</strong></span>
+              </div>
+              <div style="text-align: right;">
+                <span class="text-xs text-muted">Remaining</span>
+                <div class="text-lg font-bold text-income privacy-mask" id="budgets-overview-remaining">$983.57</div>
+              </div>
+            </div>
+            <div class="progress-bar-container" style="margin-top: 14px; height: 10px;">
+              <div class="progress-bar-fill safe" id="budgets-overview-progress" style="width: 71%;"></div>
+            </div>
+          </div>
+
+          <!-- Category Budgets Header -->
+          <div class="section-header-row">
+            <h3 class="section-title">Category Limits</h3>
+          </div>
+
+          <!-- Category Budget Cards -->
+          <div class="budget-category-list" id="budget-categories-list"></div>
+
+        </section>
+
+        <!-- ================================================================
+             SCREEN 4: STATISTICS & ANALYTICS
+             ================================================================ -->
+        <section id="screen-statistics" class="screen-section">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 class="text-2xl font-bold">Analytics</h2>
+            <div class="segmented-control" style="width: 180px;">
+              <button class="segment-btn stats-timeframe-btn active" data-timeframe="month">Month</button>
+              <button class="segment-btn stats-timeframe-btn" data-timeframe="week">Week</button>
+            </div>
+          </div>
+
+          <!-- 4 Insights Metric Tiles -->
+          <div class="analytics-insights-grid">
+            <div class="insight-card">
+              <span class="insight-label">Savings Rate</span>
+              <div class="insight-val text-income" id="stat-savings-rate">63%</div>
+              <span class="insight-sub">Target > 20%</span>
+            </div>
+            <div class="insight-card">
+              <span class="insight-label">Net Cashflow</span>
+              <div class="insight-val privacy-mask" id="stat-net-cashflow">+$4,329</div>
+              <span class="insight-sub">Positive trend</span>
+            </div>
+            <div class="insight-card">
+              <span class="insight-label">Avg Daily Spend</span>
+              <div class="insight-val privacy-mask" id="stat-avg-daily">$146.26</div>
+              <span class="text-xs text-muted">August avg</span>
+            </div>
+            <div class="insight-card">
+              <span class="insight-label">Top Merchant</span>
+              <div class="insight-val" style="font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="stat-top-merchant">Whole Foods</div>
+              <span class="text-xs text-muted">Most frequent</span>
+            </div>
+          </div>
+
+          <!-- Spending Breakdown Donut Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="text-base font-bold">Spending Distribution</h3>
+              <span class="badge badge-primary">By Category</span>
+            </div>
+            <div class="chart-donut-wrapper">
+              <canvas id="chart-spending-donut" width="220" height="220"></canvas>
+              <div class="donut-center-text">
+                <div class="donut-center-label">Total Spent</div>
+                <div class="donut-center-val privacy-mask" id="donut-center-amount">$2,486</div>
+              </div>
+            </div>
+            <div class="chart-legend-grid" id="donut-chart-legend"></div>
+          </div>
+
+          <!-- Income vs Expense Monthly Bar Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="text-base font-bold">Income vs. Expenses</h3>
+              <div style="display: flex; gap: 8px; font-size: 0.75rem;">
+                <span style="color: #10B981;">● Income</span>
+                <span style="color: #F43F5E;">● Spent</span>
+              </div>
+            </div>
+            <div class="chart-canvas-container" style="height: 190px;">
+              <canvas id="chart-income-expense-bar" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+
+          <!-- Cashflow Trend Area Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="text-base font-bold">Net Wealth Trajectory</h3>
+              <span class="badge badge-income">14-Day Trend</span>
+            </div>
+            <div class="chart-canvas-container" style="height: 170px;">
+              <canvas id="chart-cashflow-trend" style="width: 100%; height: 100%;"></canvas>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             SCREEN 5: SAVINGS GOALS
+             ================================================================ -->
+        <section id="screen-goals" class="screen-section">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h2 class="text-2xl font-bold">Savings Goals</h2>
+            <button class="btn btn-primary btn-sm" onclick="window.finora.openGoalModal()">
+              <i data-lucide="plus"></i> New Goal
+            </button>
+          </div>
+
+          <!-- Total Savings Vault Banner -->
+          <div class="card" style="background: linear-gradient(135deg, rgba(79,70,229,0.15) 0%, rgba(139,92,246,0.15) 100%); border: 1px solid var(--border-active); margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span class="text-xs text-muted font-semibold uppercase">Total Saved in Vaults</span>
+                <div class="text-2xl font-extrabold text-primary-color privacy-mask" id="goals-total-saved">$14,549.00</div>
+              </div>
+              <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--primary-glow); display: flex; align-items: center; justify-content: center; color: var(--primary-light);">
+                <i data-lucide="trophy"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Goals List Container -->
+          <div id="goals-full-list"></div>
+
+        </section>
+
+        <!-- ================================================================
+             SCREEN 6: PROFILE & SETTINGS
+             ================================================================ -->
+        <section id="screen-profile" class="screen-section">
+          
+          <h2 class="text-2xl font-bold" style="margin-bottom: 16px;">Settings & Profile</h2>
+
+          <!-- User Profile Card -->
+          <div class="profile-card">
+            <div class="profile-avatar-large">AR</div>
+            <div style="flex: 1;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 2px;">Alex Rivera</h3>
+              <p class="text-xs text-muted">alex.rivera@finora.io</p>
+              <div style="margin-top: 6px;">
+                <span class="badge badge-primary">Finora Pro Plan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preferences Settings Group -->
+          <div class="settings-group">
+            <div class="settings-group-title">Preferences</div>
+            <div class="settings-list">
+              
+              <!-- Region / Country Selector -->
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="globe"></i></div>
+                  <span>Country & Region</span>
+                </div>
+                <div class="settings-item-right">
+                  <select id="settings-region-select" class="form-select" style="padding: 6px 10px; font-size: 0.82rem; width: auto;"></select>
+                </div>
+              </div>
+
+              <!-- Currency Selector -->
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="coins"></i></div>
+                  <span>Primary Currency</span>
+                </div>
+                <div class="settings-item-right">
+                  <select id="settings-currency-select" class="form-select" style="padding: 6px 10px; font-size: 0.82rem; width: auto;"></select>
+                </div>
+              </div>
+
+              <!-- Dark / Light Theme Toggle -->
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="sun"></i></div>
+                  <span>Light Mode</span>
+                </div>
+                <div class="settings-item-right">
+                  <label class="switch-control">
+                    <input type="checkbox" id="setting-theme-toggle">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Sound Feedback Toggle -->
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="volume-2"></i></div>
+                  <span>Sound Effects</span>
+                </div>
+                <div class="settings-item-right">
+                  <label class="switch-control">
+                    <input type="checkbox" id="setting-sound-toggle" checked>
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Balance Privacy Mode Toggle -->
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="eye-off"></i></div>
+                  <span>Privacy Blur Mode</span>
+                </div>
+                <div class="settings-item-right">
+                  <label class="switch-control">
+                    <input type="checkbox" id="setting-privacy-toggle">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Security & Privacy Group -->
+          <div class="settings-group">
+            <div class="settings-group-title">Security & Protection</div>
+            <div class="settings-list">
+              
+              <div class="settings-item">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="lock"></i></div>
+                  <span>App PIN Lock</span>
+                </div>
+                <div class="settings-item-right">
+                  <label class="switch-control">
+                    <input type="checkbox" id="setting-pin-toggle">
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-item" id="btn-test-pin-lock">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="shield-check"></i></div>
+                  <span>Test Lock Screen (PIN: 1234)</span>
+                </div>
+                <div class="settings-item-right">
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Data & Backups Group -->
+          <div class="settings-group">
+            <div class="settings-group-title">Data Management</div>
+            <div class="settings-list">
+              
+              <div class="settings-item" id="btn-settings-export-json">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="file-down"></i></div>
+                  <span>Backup Data (JSON)</span>
+                </div>
+                <div class="settings-item-right">
+                  <i data-lucide="download"></i>
+                </div>
+              </div>
+
+              <div class="settings-item" id="btn-settings-import-json">
+                <div class="settings-item-left">
+                  <div class="settings-item-icon"><i data-lucide="file-up"></i></div>
+                  <span>Restore Data (JSON)</span>
+                </div>
+                <div class="settings-item-right">
+                  <i data-lucide="upload"></i>
+                </div>
+              </div>
+
+              <div class="settings-item" id="btn-settings-reset">
+                <div class="settings-item-left" style="color: var(--warning);">
+                  <div class="settings-item-icon" style="color: var(--warning);"><i data-lucide="refresh-cw"></i></div>
+                  <span>Reset to Sample Data</span>
+                </div>
+                <div class="settings-item-right">
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Account Session Group -->
+          <div class="settings-group">
+            <div class="settings-group-title">Account Session</div>
+            <div class="settings-list">
+              <div class="settings-item" id="btn-profile-logout">
+                <div class="settings-item-left" style="color: var(--expense); font-weight: 600;">
+                  <div class="settings-item-icon" style="background: var(--expense-subtle); color: var(--expense);"><i data-lucide="log-out"></i></div>
+                  <span>Log Out of Finora</span>
+                </div>
+                <div class="settings-item-right">
+                  <i data-lucide="chevron-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hidden file input for JSON import -->
+          <input type="file" id="settings-import-file" accept=".json" style="display: none;">
+
+          <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.75rem;">
+            Finora App v1.0.0 • Financial Precision Engine
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- ================================================================
+           BOTTOM NAVIGATION DOCK
+           ================================================================ -->
+      <nav class="bottom-nav-dock">
+        <button class="nav-tab active" data-screen="home">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </button>
+        <button class="nav-tab" data-screen="transactions">
+          <i data-lucide="receipt"></i>
+          <span>Activity</span>
+        </button>
+
+        <!-- Center Floating Action Button -->
+        <div class="nav-fab-wrapper">
+          <button class="nav-fab-btn" id="nav-fab-btn" title="Add Transaction">
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+
+        <button class="nav-tab" data-screen="budgets">
+          <i data-lucide="pie-chart"></i>
+          <span>Budgets</span>
+        </button>
+        <button class="nav-tab" data-screen="statistics">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics</span>
+        </button>
+        <button class="nav-tab" data-screen="profile">
+          <i data-lucide="user"></i>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ==================================================================
+       MODALS & BOTTOM SHEETS
+       ================================================================== -->
+
+  <!-- 1. Quick Add Transaction Modal -->
+  <div class="modal-overlay" id="modal-add-tx">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold">Add Transaction</h3>
+        <button class="btn-ghost btn-sm" id="btn-close-add-tx"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <!-- Segmented Type Selector -->
+        <div class="segmented-control" style="margin-bottom: 18px;">
+          <button class="segment-btn add-tx-type-btn active expense" data-type="expense">Expense</button>
+          <button class="segment-btn add-tx-type-btn" data-type="income">Income</button>
+        </div>
+
+        <!-- Large Amount Input -->
+        <div class="amount-display-container">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+            <span id="add-tx-currency-symbol" style="font-size: 2rem; font-weight: 700; color: var(--text-muted);">$</span>
+            <input type="number" step="0.01" id="add-tx-amount" class="amount-input-large" placeholder="0.00" autofocus>
+          </div>
+        </div>
+
+        <!-- Category Grid -->
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="category-selection-grid" id="add-tx-category-grid"></div>
+        </div>
+
+        <!-- Title / Merchant -->
+        <div class="form-group">
+          <label class="form-label">Title / Merchant</label>
+          <input type="text" id="add-tx-title" class="form-input" placeholder="e.g. Starbucks, Amazon, Apple Store">
+        </div>
+
+        <!-- Payment Method & Date -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Account</label>
+            <select id="add-tx-payment-method" class="form-select">
+              <option value="checking">Main Checking</option>
+              <option value="credit">Credit Card</option>
+              <option value="savings">Savings Account</option>
+              <option value="apple_pay">Apple Pay</option>
+              <option value="cash">Physical Cash</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" id="add-tx-date" class="form-input">
+          </div>
+        </div>
+
+        <!-- Optional Notes -->
+        <div class="form-group">
+          <label class="form-label">Notes (Optional)</label>
+          <input type="text" id="add-tx-notes" class="form-input" placeholder="Add extra transaction details...">
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-save-tx" style="margin-top: 10px;">
+          Save Transaction
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Transaction Detail Bottom Sheet -->
+  <div class="modal-overlay" id="modal-tx-detail">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold">Transaction Details</h3>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-tx-detail"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px;">
+          <div class="category-icon" id="detail-tx-icon" style="width: 58px; height: 58px; font-size: 1.5rem; margin-bottom: 12px; border-radius: var(--radius-lg);">
+            <i data-lucide="receipt"></i>
+          </div>
+          <h3 id="detail-tx-title" style="font-size: 1.25rem; margin-bottom: 4px;">Whole Foods Market</h3>
+          <div class="text-xs text-muted" id="detail-tx-date">Today, 2:30 PM</div>
+          <div style="margin-top: 10px;" id="detail-tx-amount" class="text-3xl font-extrabold text-expense">-$142.80</div>
+        </div>
+
+        <div class="settings-list" style="margin-bottom: 20px;">
+          <div class="settings-item">
+            <span class="text-sm text-secondary">Category</span>
+            <span class="text-sm font-semibold text-primary" id="detail-tx-category">Food & Dining</span>
+          </div>
+          <div class="settings-item">
+            <span class="text-sm text-secondary">Payment Method</span>
+            <span class="text-sm font-semibold" id="detail-tx-account">CREDIT CARD</span>
+          </div>
+          <div class="settings-item">
+            <span class="text-sm text-secondary">Notes</span>
+            <span class="text-sm text-secondary" id="detail-tx-notes">Organic groceries</span>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-block" style="color: var(--expense); border-color: rgba(244,63,94,0.3);" id="btn-detail-delete-tx">
+          <i data-lucide="trash-2"></i> Delete Transaction
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Edit / Add Budget Modal -->
+  <div class="modal-overlay" id="modal-budget">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold">Category Budget</h3>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-budget"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="modal-budget-category-select" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Monthly Limit Amount</label>
+          <input type="number" step="10" id="modal-budget-limit-input" class="form-input" placeholder="e.g. 500">
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-save-budget" style="margin-top: 10px;">
+          Set Category Budget
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. New Savings Goal Modal -->
+  <div class="modal-overlay" id="modal-goal">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold">New Savings Goal</h3>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-goal"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <div class="form-group">
+          <label class="form-label">Goal Title</label>
+          <input type="text" id="modal-goal-name" class="form-input" placeholder="e.g. Emergency Fund, Japan Trip">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target Amount ($)</label>
+          <input type="number" step="50" id="modal-goal-target" class="form-input" placeholder="e.g. 5000">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Starting Deposit ($)</label>
+          <input type="number" step="10" id="modal-goal-initial" class="form-input" placeholder="0.00">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Target Completion Date</label>
+          <input type="date" id="modal-goal-date" class="form-input">
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-save-goal" style="margin-top: 10px;">
+          Create Savings Goal
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Deposit to Goal Modal -->
+  <div class="modal-overlay" id="modal-deposit">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold">Deposit Funds</h3>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-deposit"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        <input type="hidden" id="deposit-goal-id">
+
+        <div style="text-align: center; margin-bottom: 16px;">
+          <h4 id="deposit-goal-title" class="text-lg font-bold">Emergency Fund</h4>
+          <span class="text-xs text-muted" id="deposit-goal-remaining">$2,150.00 remaining</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Deposit Amount ($)</label>
+          <input type="number" step="10" id="deposit-amount-input" class="form-input text-lg font-bold" placeholder="0.00" autofocus>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 18px;">
+          <button class="btn btn-secondary btn-sm flex-1 quick-deposit-pill" data-amount="50">+$50</button>
+          <button class="btn btn-secondary btn-sm flex-1 quick-deposit-pill" data-amount="100">+$100</button>
+          <button class="btn btn-secondary btn-sm flex-1 quick-deposit-pill" data-amount="250">+$250</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-confirm-deposit">
+          Confirm Deposit
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Account Manager Modal -->
+  <div class="modal-overlay" id="modal-accounts-manager">
+    <div class="bottom-sheet" style="max-height: 85vh;">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="category-icon" style="width: 34px; height: 34px; background: var(--primary-subtle); color: var(--primary-light);"><i data-lucide="landmark"></i></div>
+          <h3 class="text-lg font-bold">Account Manager</h3>
+        </div>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-accounts-manager"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <span class="text-xs text-muted font-bold uppercase">Your Linked Accounts</span>
+          <button class="btn btn-primary btn-sm" id="btn-modal-add-account">
+            <i data-lucide="plus"></i> Add Account
+          </button>
+        </div>
+
+        <div class="account-manager-list" id="account-manager-list-container"></div>
+
+        <div style="margin-top: 20px;">
+          <button class="btn btn-secondary btn-block" id="btn-manager-transfer">
+            <i data-lucide="arrow-left-right"></i> Transfer Funds Between Accounts
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Add / Edit Account Modal -->
+  <div class="modal-overlay" id="modal-account-form">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <h3 class="text-lg font-bold" id="account-form-modal-title">Add Account</h3>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-account-form"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        <input type="hidden" id="account-form-id">
+
+        <div class="form-group">
+          <label class="form-label">Account Name</label>
+          <input type="text" id="account-form-name" class="form-input" placeholder="e.g. Chase Checking, Apple Card, Crypto Wallet">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Account Type</label>
+          <select id="account-form-type" class="form-select">
+            <option value="checking">Checking Account (Daily spending)</option>
+            <option value="savings">Savings Account (Interest earning)</option>
+            <option value="credit">Credit Card (Liability/Credit line)</option>
+            <option value="cash">Physical Cash</option>
+            <option value="investment">Investment / Brokerage</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Current Balance ($)</label>
+          <input type="number" step="0.01" id="account-form-balance" class="form-input" placeholder="0.00">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Account / Card Number (Masked)</label>
+          <input type="text" id="account-form-num" class="form-input" placeholder="e.g. •••• 4521">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Theme Color</label>
+          <select id="account-form-color" class="form-select">
+            <option value="#4F46E5">Royal Indigo</option>
+            <option value="#10B981">Emerald Green</option>
+            <option value="#F43F5E">Coral Crimson</option>
+            <option value="#F59E0B">Amber Gold</option>
+            <option value="#8B5CF6">Purple Violet</option>
+            <option value="#06B6D4">Teal Cyan</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-save-account" style="margin-top: 10px;">
+          Save Account
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Transfer Funds Modal -->
+  <div class="modal-overlay" id="modal-transfer">
+    <div class="bottom-sheet">
+      <div class="bottom-sheet-handle"></div>
+      <div class="bottom-sheet-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div class="category-icon" style="width: 34px; height: 34px; background: var(--primary-subtle); color: var(--primary-light);"><i data-lucide="arrow-left-right"></i></div>
+          <h3 class="text-lg font-bold">Transfer Funds</h3>
+        </div>
+        <button class="btn-ghost btn-sm" data-close-modal="modal-transfer"><i data-lucide="x"></i></button>
+      </div>
+      <div class="bottom-sheet-body">
+        
+        <div class="form-group">
+          <label class="form-label">From Account</label>
+          <select id="transfer-from-account" class="form-select"></select>
+        </div>
+
+        <div style="display: flex; justify-content: center; margin: -6px 0 10px 0;">
+          <div class="transfer-arrow-icon"><i data-lucide="arrow-down"></i></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">To Account</label>
+          <select id="transfer-to-account" class="form-select"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Transfer Amount ($)</label>
+          <input type="number" step="10" id="transfer-amount-input" class="form-input text-lg font-bold" placeholder="0.00" autofocus>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Transfer Note (Optional)</label>
+          <input type="text" id="transfer-notes-input" class="form-input" placeholder="e.g. Monthly savings allocation">
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-confirm-transfer" style="margin-top: 10px;">
+          Execute Transfer
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. PIN Lock Screen Overlay -->
+  <div class="pin-overlay" id="pin-lock-overlay">
+    <div style="text-align: center; margin-bottom: 10px;">
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: var(--primary-subtle); color: var(--primary-light); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+        <i data-lucide="lock" style="width: 28px; height: 28px;"></i>
+      </div>
+      <h2 class="text-xl font-bold">Finora Security</h2>
+      <p class="text-xs text-muted">Enter PIN to unlock app (Default: 1234)</p>
+    </div>
+
+    <div class="pin-dots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+
+    <div class="numpad-grid">
+      <div class="numpad-key" data-val="1">1</div>
+      <div class="numpad-key" data-val="2">2</div>
+      <div class="numpad-key" data-val="3">3</div>
+      <div class="numpad-key" data-val="4">4</div>
+      <div class="numpad-key" data-val="5">5</div>
+      <div class="numpad-key" data-val="6">6</div>
+      <div class="numpad-key" data-val="7">7</div>
+      <div class="numpad-key" data-val="8">8</div>
+      <div class="numpad-key" data-val="9">9</div>
+      <div class="numpad-key" data-val="clear"><i data-lucide="rotate-ccw"></i></div>
+      <div class="numpad-key" data-val="0">0</div>
+      <div class="numpad-key" data-val="back"><i data-lucide="delete"></i></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ES Module Application Entrypoint -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
